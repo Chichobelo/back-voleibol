@@ -30,7 +30,7 @@ public class MembresiaService {
     }
     
     public List<Membresia> obtenerVigentes() {
-        return membresiaRepository.findByEstado(Membresia.EstadoMembresia.VIGENTE);
+        return membresiaRepository.findByEstado(true); // true = vigente/activo
     }
     
     public Membresia crear(Membresia membresia) {
@@ -48,5 +48,15 @@ public class MembresiaService {
     
     public void eliminar(Integer id) {
         membresiaRepository.deleteById(id);
+    }
+
+    public Membresia actualizarEstadoMembresia(Integer idEstudiante, Boolean estado) {
+        List<Membresia> membresias = membresiaRepository.findByEstudianteIdEstudiante(idEstudiante);
+        if (membresias == null || membresias.isEmpty()) {
+            throw new RuntimeException("No se encontró una membresía para el estudiante con ID: " + idEstudiante);
+        }
+        Membresia membresia = membresias.get(0); // Asumimos que un estudiante tiene una única membresía activa
+        membresia.setEstado(estado);
+        return membresiaRepository.save(membresia);
     }
 }

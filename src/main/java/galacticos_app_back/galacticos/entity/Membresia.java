@@ -35,10 +35,10 @@ public class Membresia {
     @Column(precision = 10, scale = 2)
     private BigDecimal valorMensual;
     
-    @Enumerated(EnumType.STRING)
-    private EstadoMembresia estado;
+    @Column
+    private Boolean estado;
     
-    public enum EstadoMembresia {
-        AL_DIA, EN_MORA, SUSPENDIDO, VIGENTE, VENCIDA
-    }
+    // Estados como constantes estáticas para referencia
+    public static final Boolean ESTADO_ACTIVO = true;
+    public static final Boolean ESTADO_INACTIVO = false;
 }

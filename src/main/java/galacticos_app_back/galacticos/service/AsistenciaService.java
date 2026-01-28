@@ -55,11 +55,11 @@ public class AsistenciaService {
             if (membs == null || membs.isEmpty()) {
                 Membresia m = new Membresia();
                 m.setEstudiante(e);
-                m.setEstado(Membresia.EstadoMembresia.AL_DIA);
+                m.setEstado(true); // true = activo/pagado
                 membresiaRepository.save(m);
-                res.setMembershipStatus(m.getEstado().name());
+                res.setMembershipStatus(m.getEstado() ? "Activo" : "Inactivo");
             } else {
-                res.setMembershipStatus(membs.get(0).getEstado().name());
+                res.setMembershipStatus(membs.get(0).getEstado() ? "Activo" : "Inactivo");
             }
 
             LocalDate fecha = r.getFechaHora().toLocalDate();
@@ -98,7 +98,7 @@ public class AsistenciaService {
             dto.setMarcado(marcado);
             List<Membresia> membs = membresiaRepository.findByEstudianteIdEstudiante(e.getIdEstudiante());
             if (membs == null || membs.isEmpty()) dto.setMembershipStatus(null);
-            else dto.setMembershipStatus(membs.get(0).getEstado().name());
+            else dto.setMembershipStatus(membs.get(0).getEstado() ? "Activo" : "Inactivo");
             lista.add(dto);
         }
         return lista;

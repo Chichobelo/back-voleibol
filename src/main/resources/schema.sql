@@ -17,6 +17,12 @@ CREATE TABLE rol (
     nombre VARCHAR(50) NOT NULL
 );
 
+-- Insertar roles por defecto
+INSERT INTO rol (nombre) VALUES ('ADMIN') ON DUPLICATE KEY UPDATE nombre = nombre;
+INSERT INTO rol (nombre) VALUES ('USER') ON DUPLICATE KEY UPDATE nombre = nombre;
+INSERT INTO rol (nombre) VALUES ('PROFESOR') ON DUPLICATE KEY UPDATE nombre = nombre;
+INSERT INTO rol (nombre) VALUES ('STUDENT') ON DUPLICATE KEY UPDATE nombre = nombre;
+
 CREATE TABLE usuario (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100),

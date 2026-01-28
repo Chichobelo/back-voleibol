@@ -10,6 +10,6 @@ import java.util.List;
 public interface MembresiaRepository extends JpaRepository<Membresia, Integer> {
     List<Membresia> findByEstudianteIdEstudiante(Integer idEstudiante);
     List<Membresia> findByEquipoIdEquipo(Integer idEquipo);
-    List<Membresia> findByEstado(Membresia.EstadoMembresia estado);
+    List<Membresia> findByEstado(Boolean estado);
     List<Membresia> findByFechaInicioBetween(java.time.LocalDate desde, java.time.LocalDate hasta);
 }

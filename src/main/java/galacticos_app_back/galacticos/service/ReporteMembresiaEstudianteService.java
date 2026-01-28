@@ -44,13 +44,13 @@ public class ReporteMembresiaEstudianteService {
 
         // Contar por estado
         long alDia = membresias.stream()
-                .filter(m -> m.getEstado() == Membresia.EstadoMembresia.AL_DIA)
+                .filter(m -> m.getEstado() == true) // AL_DIA ahora es true
                 .count();
         long enMora = membresias.stream()
-                .filter(m -> m.getEstado() == Membresia.EstadoMembresia.EN_MORA)
+                .filter(m -> m.getEstado() == false) // EN_MORA ahora es false
                 .count();
         long suspendido = membresias.stream()
-                .filter(m -> m.getEstado() == Membresia.EstadoMembresia.SUSPENDIDO)
+                .filter(m -> m.getEstado() == false) // SUSPENDIDO ahora es false
                 .count();
 
         int total = membresias.size();

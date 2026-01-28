@@ -1,20 +1,28 @@
 package galacticos_app_back.galacticos.controller;
 
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import galacticos_app_back.galacticos.dto.ProfesorAttendanceDto;
 import galacticos_app_back.galacticos.dto.ProfesorAttendanceMarkRequest;
 import galacticos_app_back.galacticos.dto.ProfesorPagoDto;
 import galacticos_app_back.galacticos.entity.AsistenciaProfesor;
 import galacticos_app_back.galacticos.service.AsistenciaProfesorService;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/profesor/asistencia")
+@CrossOrigin(origins = "*", maxAge = 3600)
 public class AsistenciaProfesorController {
 
     private final AsistenciaProfesorService service;

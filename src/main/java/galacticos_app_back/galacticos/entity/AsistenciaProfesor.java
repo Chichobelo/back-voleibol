@@ -1,11 +1,18 @@
 package galacticos_app_back.galacticos.entity;
 
-import jakarta.persistence.*;
+import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import java.time.LocalDate;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "asistencia_profesor")
@@ -29,6 +36,6 @@ public class AsistenciaProfesor {
     @Column
     private LocalDate fecha;
     
-    @Column(precision = 5, scale = 2)
-    private BigDecimal horasTrabajadas;
+    @Column(columnDefinition = "BOOLEAN DEFAULT TRUE")
+    private Boolean asistio = true;
 }

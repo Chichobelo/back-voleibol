@@ -5,6 +5,8 @@ import galacticos_app_back.galacticos.service.MembresiaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 
 import java.util.List;
 import java.util.Optional;
@@ -59,5 +61,21 @@ public class MembresiaController {
     public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
         membresiaService.eliminar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/actualizar-estado")
+    public ResponseEntity<Membresia> actualizarEstadoMembresia(@RequestParam Integer idEstudiante, @RequestParam Boolean estado) {
+        try {
+            Membresia membresiaActualizada = membresiaService.actualizarEstadoMembresia(idEstudiante, estado);
+            return ResponseEntity.ok(membresiaActualizada);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(null);
+        }
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<String> handleMissingParams(MissingServletRequestParameterException ex) {
+        String name = ex.getParameterName();
+        return ResponseEntity.badRequest().body("El parámetro requerido '" + name + "' no está presente en la solicitud.");
     }
 }

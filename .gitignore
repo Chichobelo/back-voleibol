@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Oracle JDK ###
+oracleJdk-25/
+**/oracleJdk-25/**
